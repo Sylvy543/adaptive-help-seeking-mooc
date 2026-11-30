@@ -1,6 +1,6 @@
-# Adaptive Help Seeking in AI Enhanced MOOCs
+# AI Feature Use and Problem-Solving Accuracy in MOOCs: An Adaptive Help-Seeking Perspective
 
-This repository accompanies the revised manuscript **Adaptive Help-Seeking in AI-Enhanced MOOCs: Evidence from Large-Scale Learning Analytics**. It supplies the final analysis inputs, executable Python analyses, coding materials, archived results and figures. It supersedes the earlier repository that used historical accuracy and a course-only primary model.
+This repository accompanies the revised manuscript **AI Feature Use and Problem-Solving Accuracy in MOOCs: An Adaptive Help-Seeking Perspective**. It supplies the final analysis inputs, executable Python analyses, coding materials, archived results and figures. It supersedes the earlier repository that used historical accuracy and a course-only primary model.
 
 All analyses are observational and exploratory. The primary course-context model is the crossed student/course linear mixed model. The fixed-course binomial model is a sensitivity analysis. A negative aggregate association does not establish a causal effect or a Simpson mechanism; the performance bands are defined on the outcome itself.
 
