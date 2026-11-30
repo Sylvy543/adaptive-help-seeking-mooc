@@ -1,5 +1,5 @@
 Online Resources for the manuscript
-Adaptive Help-Seeking in AI-Enhanced MOOCs: Evidence from Large-Scale Learning Analytics
+AI Feature Use and Problem-Solving Accuracy in MOOCs: An Adaptive Help-Seeking Perspective
 Submitted to: Education and Information Technologies (Springer)
 Revision package: 9 October 2026
 
