@@ -1,5 +1,5 @@
 Online Resource 5 — Student-by-course data for the revised analyses
-Manuscript: Adaptive Help-Seeking in AI-Enhanced MOOCs: Evidence from Large-Scale Learning Analytics
+Manuscript: AI Feature Use and Problem-Solving Accuracy in MOOCs: An Adaptive Help-Seeking Perspective
 Prepared: 7 October 2026; expanded: 8 October 2026; workbook packaging updated: 9 October 2026
 
 FILE AND SCOPE
