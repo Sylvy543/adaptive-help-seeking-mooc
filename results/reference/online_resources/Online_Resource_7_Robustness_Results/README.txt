@@ -1,5 +1,5 @@
 Online Resource 7 — Classification, operationalisation and response-record sensitivity analyses
-Manuscript: Adaptive Help-Seeking in AI-Enhanced MOOCs: Evidence from Large-Scale Learning Analytics
+Manuscript: AI Feature Use and Problem-Solving Accuracy in MOOCs: An Adaptive Help-Seeking Perspective
 Revision package: 8 October 2026
 
 SCOPE
