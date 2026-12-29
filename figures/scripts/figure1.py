@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch, Rectangle
 from pathlib import Path
 
-# ===== 数据：16 功能 × Coder1 × Coder2 × 裁决后最终类别 =====
+
 ROWS = [
     ('Knowledge Graph Click',            'Process (FP)', 'Process (FP)', None),
     ('Preset Q&A',                       'Task (FT)',    'Task (FT)',    None),
@@ -40,7 +40,7 @@ df['agree'] = df.c1 == df.c2
 df['final'] = np.where(df.agree, df.c1, df.adj)
 assert len(df) == 16 and df.agree.sum() == 13 and df.final.notna().all()
 
-# κ 现场复算
+
 def kappa(c1, c2):
     n = len(c1)
     po = (np.asarray(c1) == np.asarray(c2)).mean()
@@ -48,7 +48,7 @@ def kappa(c1, c2):
     return (po - pe) / (1 - pe)
 K = kappa(df.c1, df.c2)
 
-# ===== 样式参数 =====
+
 CAT_ORDER = ['Task (FT)', 'Process (FP)', 'Self-Regulation (FR)', 'Self (FS)', 'Other / Not Applicable']
 CAT_SHORT = {'Task (FT)': 'Task', 'Process (FP)': 'Process',
              'Self-Regulation (FR)': 'Self-Reg', 'Self (FS)': 'Self',
@@ -67,11 +67,10 @@ d = df.assign(rank=df.final.map(cat_rank)).sort_values(['rank', 'en'], ascending
 
 fig = plt.figure(figsize=FIGSIZE)
 
-# 【修改点 1】：拆分为两个独立的 GridSpec。上图左边留白，下图铺满全宽。
 gs_top = fig.add_gridspec(1, 1, left=0.35, right=0.97, top=0.90, bottom=0.32)
 gs_bot = fig.add_gridspec(1, 1, left=0.05, right=0.97, top=0.18, bottom=0.08)
 
-# ---------- Panel (a): 分类矩阵热图 ----------
+
 ax = fig.add_subplot(gs_top[0])
 
 y_positions = np.zeros(len(d))
@@ -107,7 +106,7 @@ for s in ('top', 'right', 'left', 'bottom'):
     ax.spines[s].set_visible(False)
 ax.tick_params(length=0)
 
-# 【修改点 2】：去掉长标题，使用全局绝对坐标放置悬空的 (a) 和 图例
+
 fig.text(0.02, 0.95, '(a)', fontsize=16, fontweight='bold', va='top')
 fig.legend(handles=[Patch(facecolor=CAT_COLOR[c], edgecolor='none',
                           label=CAT_SHORT[c] if c != 'Other / Not Applicable' else 'Other / N.A.')
@@ -115,14 +114,14 @@ fig.legend(handles=[Patch(facecolor=CAT_COLOR[c], edgecolor='none',
            loc='upper left', bbox_to_anchor=(0.35, 0.95), ncol=5, frameon=False,
            fontsize=12, columnspacing=1.2, handlelength=1.4)
 
-# 【优化】：去掉多余换行符，使用全局绝对定位 (fig.text) 让说明文字横贯全图
+
 note_text = (
     "* adjudicated after documented disagreement; bold border marks disagreeing coder cells.\n"
     "Note: This panel reflects the raw coder consensus for IRR purposes. See Appendix A for subsequent author-level mapping of 'Other' items."
 )
 fig.text(0.05, 0.29, note_text, fontsize=11, color='#555555', ha='left', va='top', linespacing=1.5)
 
-# ---------- Panel (b): κ vs Landis–Koch 标尺 ----------
+
 axb = fig.add_subplot(gs_bot[0])
 bands = [(0.0, 0.20, 'Slight'), (0.20, 0.40, 'Fair'), (0.40, 0.60, 'Moderate'),
          (0.60, 0.80, 'Substantial'), (0.80, 1.00, 'Almost perfect')]
@@ -132,11 +131,11 @@ for k, (lo, hi, lab) in enumerate(bands):
 axb.axvline(K, ymin=0.0, ymax=0.72, color='#D55E00', lw=3.5, zorder=3)
 axb.scatter([K], [0.45], s=130, color='#D55E00', zorder=4)
 
-# 【修改点 3】：斜体 kappa，APA 7 去零化；CI 从 run06 归档输出读取，不手填
+
 import json as _json
 _r06 = _json.load(open(WORK/'revision_round2/run06_outputs/run06_summary.json'))
 CI_LO, CI_HI = _r06['kappa_boot_ci']   # bootstrap B=10,000, seed=20260921
-assert abs(_r06['kappa_recomputed'] - K) < 0.0005, 'run06 κ 与现场复算不一致'
+assert abs(_r06['kappa_recomputed'] - K) < 0.0005
 def _apa(v, d=3):
     s = f'{abs(v):.{d}f}'
     if s.startswith('0'):
@@ -146,7 +145,7 @@ K_str = _apa(K)
 ci_str = f'[{_apa(CI_LO)}, {CI_HI:.3f}]'
 kappa_str = f"Cohen's κ = {K_str}, 95% CI {ci_str}\n(13/16 agreements)"
 
-# 【修改点 4】：因为画布拉宽了，左边空间非常大，这里的排版更加舒展大气
+
 axb.text(K - 0.015, 0.45, kappa_str, 
          fontsize=13.5, fontweight='bold', color='#9E3D00',
          ha='right', va='center', linespacing=1.4)
@@ -155,7 +154,7 @@ axb.set_xlim(0, 1); axb.set_ylim(0, 1)
 axb.set_yticks([]); axb.set_xticks(np.arange(0, 1.01, 0.2))
 axb.set_xlabel('Landis–Koch benchmark scale', fontsize=12.5)
 
-# 【修改点 5】：去掉长标题，使用全局绝对坐标放置悬空的 (b)
+
 fig.text(0.02, 0.22, '(b)', fontsize=16, fontweight='bold', va='top')
 
 for s in ('top', 'right', 'left'): 
@@ -163,9 +162,7 @@ for s in ('top', 'right', 'left'):
 
 
 
-# ===== 保存 =====
+
 out = FIGOUT
 fig.savefig(out / 'Figure1_redraw.png', dpi=600, bbox_inches='tight')
 fig.savefig(out / 'Figure1_redraw.pdf', bbox_inches='tight')
-
-# ===== 保存（改输出路径/格式在这里） =====
