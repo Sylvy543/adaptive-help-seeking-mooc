@@ -28,7 +28,7 @@ st['tertile'] = np.select([st.strict_accuracy_pct < 67.5, st.strict_accuracy_pct
                           ['Low', 'Medium'], default='High')
 ORDER = ['Low', 'Medium', 'High']
 
-# ---- panel (a)/(d) 的相关 ----
+
 CATS = [('kg_pct', 'KG Navigation'), ('other_process_pct', 'Other Process'),
         ('task_pct_neutral', 'Task-level'), ('selfreg_pct_hist', 'Self-Regulation'),
         ('self_pct', 'Self-level')]
@@ -41,25 +41,25 @@ for col, name in CATS:
 r_ef, p_ef = sst.pearsonr(st.effective_feedback_pct, st.strict_accuracy_pct)
 print(f'Aggregate EF: r={r_ef:+.4f}')
 
-# ---- panel (b) 的分层均值 ----
+
 tmeans = {name: [st[st.tertile == t][col].mean() for t in ORDER] for col, name in CATS}
 for name, v in tmeans.items():
     print(name, [f'{x:.1f}' for x in v])
 
-# ---- panel (c) 的 KG 占 process 比分布 ----
+
 proc_tot = st.kg_count + st.other_process_count
 dproc = st[proc_tot > 0]
 kg_share = 100 * dproc.kg_count / proc_tot[proc_tot > 0]
 print(f'panel(c): n={len(dproc)}, mean={kg_share.mean():.1f}%, median={kg_share.median():.1f}%')
 
-# ===== 画图（样式参数在这里改） =====
+
 CAT_COLOR = {'KG Navigation': '#d62728', 'Other Process': '#2ca02c', 'Task-level': '#1f77b4',
              'Self-Regulation': '#ff7f0e', 'Self-level': '#9467bd'}
 T_COLOR = {'Low': '#d62728', 'Medium': '#ff7f0e', 'High': '#2ca02c'}
 
 fig, axes = plt.subplots(2, 2, figsize=(14, 10))
 
-# ---------- (a) 各类别与准确率的相关 ----------
+
 ax = axes[0, 0]
 names = [n for _, n in CATS]
 rs = [corr[n]['r'] for n in names]
@@ -84,7 +84,7 @@ ax.text(0.03, 0.96, f'$N$ = 16,389\n(error bars = 95% CI)', transform=ax.transAx
 
 ax.set_ylim(-0.15, 0.15); ax.grid(axis='y', alpha=0.3)
 
-# ---------- (b) 三层 × 类别均值 ----------
+
 ax = axes[0, 1]
 width = 0.16
 for j, n in enumerate(names):
@@ -100,7 +100,7 @@ ax.text(-0.08, 1.04, '(b)', transform=ax.transAxes, fontsize=14, fontweight='bol
 ax.legend(fontsize=9)
 ax.grid(axis='y', alpha=0.3)
 
-# ---------- (c) KG 占个人 process 使用的分布 ----------
+
 ax = axes[1, 0]
 ax.hist(kg_share, bins=50, color='#d62728', edgecolor='black', alpha=0.85)
 ax.axvline(kg_share.mean(), color='black', ls='--', lw=2, label=f'Mean: {kg_share.mean():.1f}%')
@@ -111,16 +111,16 @@ ax.set_ylabel('Number of Students', fontsize=11)
 
 ax.text(-0.08, 1.04, '(c)', transform=ax.transAxes, fontsize=14, fontweight='bold', va='bottom')
 
-# 【左框变大】：加入 pad=0.5 增加白边，linespacing=1.3 拉开两行文字的间距
+
 ax.text(0.03, 0.963, f'$n$ = {len(dproc):,} students with\n$\geq$ 1 process interaction', transform=ax.transAxes, 
         va='top', fontsize=10, linespacing=1.3,
         bbox=dict(boxstyle='round,pad=0.5', fc='white', ec='gray', alpha=0.9))
 
-# 【右框变小且对齐】：加入 borderpad=0.4 减小白边，labelspacing=0.4 缩小图例行距，并让纵坐标 0.97 与左框严格对齐
+
 ax.legend(loc='upper left', bbox_to_anchor=(0.35, 0.995), fontsize=10, edgecolor='gray',
           borderpad=0.4, labelspacing=0.4)
 
-# ---------- (d) 聚合相关分解 ----------
+
 ax = axes[1, 1]
 d_names = ['Aggregate\n"Effective\nFeedback"', 'KG\nonly', 'Other Process\nonly', 'Self-Reg\nonly']
 d_vals = [r_ef, corr['KG Navigation']['r'], corr['Other Process']['r'], corr['Self-Regulation']['r']]
@@ -141,7 +141,7 @@ ax.set_ylim(-0.12, 0.07); ax.grid(axis='y', alpha=0.3)
 fig.tight_layout()
 
 
-# ===== 保存 =====
+
 fig.savefig(FIGOUT/'Figure5_redraw.png', dpi=600, bbox_inches='tight')
 fig.savefig(FIGOUT/'Figure5_redraw.pdf', bbox_inches='tight')
 print('saved')

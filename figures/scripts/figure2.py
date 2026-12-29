@@ -13,7 +13,7 @@ from scipy import stats as sst
 st = pd.read_csv(WORK/'revision_round2/run02_outputs/strict_student_model_data.csv')
 
 def apa_num(v, d=3):
-    """APA 去零 + 真减号，不带 +/- 号：.006 / −.103"""
+    
     s = f'{abs(v):.{d}f}'
     if s.startswith('0'):
         s = s[1:]
@@ -25,12 +25,12 @@ def fmt_r(r):
 def fmt_p(p):
     return '$p$ < .001' if p < .001 else f'$p$ = {apa_num(p, 2)}'
 
-# ---- (a) 频率 × 准确率 ----
+
 xa = st.ai_frequency.astype(float)
 ya = st.strict_accuracy_pct.astype(float)
-r_a, p_a = sst.pearsonr(xa, ya)                     # 全样本：r=.0063, p=.419
-mean_acc = ya.mean()                                 # 73.34
-slope_a, intercept_a = np.polyfit(xa, ya, 1)         # 趋势线拟合全样本
+r_a, p_a = sst.pearsonr(xa, ya)                     
+mean_acc = ya.mean()                                 
+slope_a, intercept_a = np.polyfit(xa, ya, 1)         
 n_a = len(st)
 resid_se = np.sqrt(np.sum((ya - np.polyval([slope_a, intercept_a], xa))**2) / (n_a - 2))
 xs = np.linspace(0, 100, 200)
@@ -39,13 +39,13 @@ se_line = resid_se * np.sqrt(1/n_a + (xs - xa.mean())**2 / np.sum((xa - xa.mean(
 tcrit = sst.t.ppf(0.975, n_a - 2)
 print(f'(a) r={r_a:.4f} p={p_a:.4f} mean={mean_acc:.2f}')
 
-# ---- (b) EF 占比 × 准确率 ----
+
 xb = st.effective_feedback_pct.astype(float)
-r_b, p_b = sst.pearsonr(xb, ya)                     # r=−.1027
+r_b, p_b = sst.pearsonr(xb, ya)                     
 slope_b, intercept_b = np.polyfit(xb, ya, 1)
 print(f'(b) r={r_b:.4f} p={p_b:.2e} slope={slope_b:.4f}')
 
-# ===== 画图（样式参数在这里改） =====
+
 GRIDSIZE = 40
 COLOR_TREND = '#C07000'
 COLOR_BAND = '#E8A33D'
@@ -54,7 +54,7 @@ POINT_ALPHA = 0.25
 
 fig, (ax, axb) = plt.subplots(1, 2, figsize=(14, 5.5))
 
-# ---------- (a) hexbin ----------
+
 d = st[st.ai_frequency <= 100]
 hb = ax.hexbin(d.ai_frequency, d.strict_accuracy_pct, gridsize=GRIDSIZE, cmap='gray_r',
                mincnt=1, extent=(0, 100, 0, 100))
@@ -73,7 +73,7 @@ ax.set_xlim(-2, 102); ax.set_ylim(-2, 102)
 ax.legend(loc='lower right', fontsize=9.5, edgecolor='gray', borderpad=0.4, labelspacing=0.4)
 ax.text(-0.08, 1.04, '(a)', transform=ax.transAxes, fontsize=14, fontweight='bold', va='bottom')
 
-# ---------- (b) EF 散点 ----------
+
 sc = axb.scatter(xb, ya, c=np.log1p(st.ai_frequency), cmap='plasma',
                  s=POINT_SIZE, alpha=POINT_ALPHA, rasterized=True)
 cb2 = fig.colorbar(sc, ax=axb)
@@ -93,7 +93,7 @@ axb.text(-0.08, 1.04, '(b)', transform=axb.transAxes, fontsize=14, fontweight='b
 fig.tight_layout()
 
 
-# ===== 保存 =====
+
 fig.savefig(FIGOUT/'Figure2_redraw.png', dpi=600, bbox_inches='tight')
 fig.savefig(FIGOUT/'Figure2_redraw.pdf', bbox_inches='tight')
 print('saved')
